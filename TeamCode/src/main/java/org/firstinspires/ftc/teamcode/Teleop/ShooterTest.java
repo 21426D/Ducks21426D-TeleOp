@@ -23,7 +23,6 @@ public class ShooterTest extends LinearOpMode {
             if (gamepad2.dpad_up){
                 shooterPower += 100;
             }
-
             if (gamepad2.dpad_down){
                 shooterPower -= 100;
             }
