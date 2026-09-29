@@ -19,13 +19,13 @@ public class ShooterTest extends LinearOpMode {
         waitForStart();
         while (opModeIsActive()) {
             int shooterPower = 1250;
-            boolean UpPressed = gamepad1.dpad_up;
-            boolean DownPressed = gamepad1.dpad_down;
+            boolean UpPressed = gamepad2.dpad_up;
+            boolean DownPressed = gamepad2.dpad_down;
 
-            if (gamepad1.dpad_up && !UpPressed) {
+            if (gamepad2.dpad_up && !UpPressed) {
                 shooterPower += 100;
             }
-            if (gamepad1.dpad_down && !DownPressed) {
+            if (gamepad2.dpad_down && !DownPressed) {
                 shooterPower -= 100;
             }
 /*
