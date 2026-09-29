@@ -18,25 +18,34 @@ public class ShooterTest extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
-            int shooterPower = 1107;
+            int shooterPower = 1250;
+            boolean UpPressed = gamepad1.dpad_up;
+            boolean DownPressed = gamepad1.dpad_down;
 
+            if (gamepad1.dpad_up && !UpPressed) {
+                shooterPower += 100;
+            }
+            if (gamepad1.dpad_down && !DownPressed) {
+                shooterPower -= 100;
+            }
+/*
             if (gamepad2.dpad_up){
                 shooterPower += 100;
             }
             if (gamepad2.dpad_down){
                 shooterPower -= 100;
+            }*/
+
+                if (gamepad2.right_bumper) {
+                    Shooter.setVelocity(shooterPower);
+                } else {
+                    Shooter.setVelocity(0);
+                }
+                telemetry.addData("Power: ", shooterPower);
+                telemetry.update();
             }
 
-            if (gamepad2.right_bumper) {
-                Shooter.setVelocity(shooterPower);
-            } else {
-                Shooter.setVelocity(0);
-            }
-            telemetry.addData("Power: ", shooterPower);
-            telemetry.update();
+
         }
-
-
     }
-}
 

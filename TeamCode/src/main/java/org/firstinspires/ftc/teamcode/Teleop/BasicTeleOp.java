@@ -14,12 +14,15 @@ public class BasicTeleOp extends LinearOpMode {
     private DcMotor bRight;
     private DcMotor bLeft;
 
+    private DcMotor Intake;
+
     @Override
     public void runOpMode(){
         fRight= hardwareMap.get(DcMotor.class,"fRight");
         fLeft= hardwareMap.get(DcMotor.class,"fLeft");
         bRight= hardwareMap.get(DcMotor.class,"bRight");
         bLeft= hardwareMap.get(DcMotor.class,"bLeft");
+        Intake = hardwareMap.get(DcMotor.class, "intake");
 
         fRight.setDirection(DcMotor.Direction.FORWARD);
         fLeft.setDirection(DcMotor.Direction.REVERSE);
@@ -39,6 +42,9 @@ public class BasicTeleOp extends LinearOpMode {
             fLeft.setPower(drive+rotation+strafe);
             bRight.setPower(drive-rotation+strafe);
             bLeft.setPower(drive+rotation-strafe);
+
+
+
         }
     }
 
