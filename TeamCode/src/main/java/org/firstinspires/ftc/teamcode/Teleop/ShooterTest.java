@@ -24,9 +24,11 @@ public class ShooterTest extends LinearOpMode {
 
             if (gamepad2.dpad_up && !UpPressed) {
                 shooterPower += 100;
+                UpPressed=true;
             }
             if (gamepad2.dpad_down && !DownPressed) {
                 shooterPower -= 100;
+                DownPressed = true;
             }
 /*
             if (gamepad2.dpad_up){
@@ -36,13 +38,13 @@ public class ShooterTest extends LinearOpMode {
                 shooterPower -= 100;
             }*/
 
-                if (gamepad2.right_bumper) {
-                    Shooter.setVelocity(shooterPower);
-                } else {
-                    Shooter.setVelocity(0);
+            if (gamepad2.right_bumper) {
+                Shooter.setVelocity(shooterPower);
+            } else {
+                Shooter.setVelocity(0);
                 }
-                telemetry.addData("Power: ", shooterPower);
-                telemetry.update();
+            telemetry.addData("Power: ", shooterPower);
+            telemetry.update();
             }
 
 
