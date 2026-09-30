@@ -39,7 +39,7 @@ public class MainTeleOp extends LinearOpMode {
         waitForStart();
         while (opModeIsActive()){
 //----------------INTAKE--------------------
-            if (gamepad2.right_bumper) {
+            if (gamepad2.left_bumper) {
                 Intake.setPower(1);
             }
             else{
