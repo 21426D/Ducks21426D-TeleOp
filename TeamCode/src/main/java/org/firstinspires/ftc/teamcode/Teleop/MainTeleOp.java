@@ -16,6 +16,10 @@ public class MainTeleOp extends LinearOpMode {
     private DcMotor fLeft;
     private DcMotor bRight;
     private DcMotor bLeft;
+    private boolean wasUpPressed = false;
+    private boolean wasDownPressed = false;
+
+    private int power = 1150;
 
     public void runOpMode(){
 
@@ -31,8 +35,8 @@ public class MainTeleOp extends LinearOpMode {
         bRight= hardwareMap.get(DcMotor.class,"bRight");
         bLeft= hardwareMap.get(DcMotor.class,"bLeft");
 
-        fRight.setDirection(DcMotor.Direction.FORWARD);
-        fLeft.setDirection(DcMotor.Direction.REVERSE);
+        fRight.setDirection(DcMotor.Direction.REVERSE);
+        fLeft.setDirection(DcMotor.Direction.FORWARD);
         bRight.setDirection(DcMotor.Direction.FORWARD);
         bLeft.setDirection(DcMotor.Direction.REVERSE);
 
@@ -46,17 +50,29 @@ public class MainTeleOp extends LinearOpMode {
                 Intake.setPower(0);
             }
 //----------------SHOOTER---------------------
-            int shooterPower = 1250;
+            if (gamepad2.dpad_up && !wasUpPressed) {
+                power += 100; // Increase power by 100
+            }
+            // Update the tracking variable to remember this frame's state
+            wasUpPressed = gamepad2.dpad_up;
 
-            if (gamepad2.dpad_up){
+            // --- DPAD DOWN LOGIC ---
+            if (gamepad2.dpad_down && !wasDownPressed) {
+                power -= 100; // Decrease power by 100
+            }
+            wasDownPressed = gamepad2.dpad_down;
+
+            /*           int shooterPower = 1250;
+
+            if (gamepad2.xWasPressed()){
                 shooterPower += 100;
             }
-            if (gamepad2.dpad_down){
+            if (gamepad2.yWasPressed()){
                 shooterPower -= 100;
             }
-
+*/
             if (gamepad2.right_bumper) {
-                Shooter.setVelocity(shooterPower);
+                Shooter.setVelocity(power);
             } else {
                 Shooter.setVelocity(0);
             }
@@ -73,7 +89,7 @@ public class MainTeleOp extends LinearOpMode {
             bRight.setPower(drive-rotation+strafe);
             bLeft.setPower(drive+rotation-strafe);
 
-            telemetry.addData("Power: ", shooterPower);
+            telemetry.addData("Power: ", power);
             telemetry.update();
 
         }
