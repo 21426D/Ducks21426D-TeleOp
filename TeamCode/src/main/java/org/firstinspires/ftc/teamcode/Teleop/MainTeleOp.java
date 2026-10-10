@@ -37,8 +37,8 @@ public class MainTeleOp extends LinearOpMode {
 
         fRight.setDirection(DcMotor.Direction.REVERSE);
         fLeft.setDirection(DcMotor.Direction.FORWARD);
-        bRight.setDirection(DcMotor.Direction.FORWARD);
-        bLeft.setDirection(DcMotor.Direction.REVERSE);
+        bRight.setDirection(DcMotor.Direction.REVERSE);
+        bLeft.setDirection(DcMotor.Direction.FORWARD);
 
         waitForStart();
         while (opModeIsActive()){
