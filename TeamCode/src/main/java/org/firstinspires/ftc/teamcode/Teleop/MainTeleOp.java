@@ -5,19 +5,25 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
+
+
 
 @TeleOp (name = "MainTeleOp")
 public class MainTeleOp extends LinearOpMode {
     private DcMotorEx Shooter;
 
     private DcMotor Intake;
-
+    private Servo Lever;
     private DcMotor fRight;
     private DcMotor fLeft;
     private DcMotor bRight;
     private DcMotor bLeft;
+
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
+
+    private boolean aWasPressed = false;
 
     private int power = 1150;
 
@@ -29,6 +35,8 @@ public class MainTeleOp extends LinearOpMode {
         Shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         Shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         Shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        Lever = hardwareMap.get(Servo.class, "Lever") ;
 
         fRight= hardwareMap.get(DcMotor.class,"fRight");
         fLeft= hardwareMap.get(DcMotor.class,"fLeft");
@@ -62,20 +70,21 @@ public class MainTeleOp extends LinearOpMode {
             }
             wasDownPressed = gamepad2.dpad_down;
 
-            /*           int shooterPower = 1250;
-
-            if (gamepad2.xWasPressed()){
-                shooterPower += 100;
-            }
-            if (gamepad2.yWasPressed()){
-                shooterPower -= 100;
-            }
-*/
             if (gamepad2.right_bumper) {
                 Shooter.setVelocity(power);
             } else {
                 Shooter.setVelocity(0);
             }
+//----------------LEVER-------------------
+            if(gamepad2.a && !aWasPressed){
+                if(Lever.getPosition() == 0) {
+                    Lever.setPosition(0.5);
+                }
+                if(Lever.getPosition() == 0.5) {
+                    Lever.setPosition(0);
+                }
+            }
+            aWasPressed = gamepad2.a;
 //----------------DRIVE-------------------
             double drive;
             double strafe;
@@ -84,12 +93,13 @@ public class MainTeleOp extends LinearOpMode {
             strafe = gamepad1.right_stick_x;
             rotation = gamepad1.left_stick_x;
 
-            fRight.setPower(drive-rotation-strafe);
-            fLeft.setPower(drive+rotation+strafe);
-            bRight.setPower(drive-rotation+strafe);
-            bLeft.setPower(drive+rotation-strafe);
+            fRight.setPower(drive+rotation+strafe);
+            fLeft.setPower(drive-rotation-strafe);
+            bRight.setPower(drive+rotation-strafe);
+            bLeft.setPower(drive-rotation+strafe);
 
             telemetry.addData("Power: ", power);
+            telemetry.addData("LeverPos: ", Lever.getPosition());
             telemetry.update();
 
         }
