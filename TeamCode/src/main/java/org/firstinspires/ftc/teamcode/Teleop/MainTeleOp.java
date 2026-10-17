@@ -23,7 +23,7 @@ public class MainTeleOp extends LinearOpMode {
     private boolean wasUpPressed = false;
     private boolean wasDownPressed = false;
 
-    private boolean aWasPressed = false;
+    //private boolean aWasPressed = false;
 
     private int power = 1150;
 
@@ -76,15 +76,12 @@ public class MainTeleOp extends LinearOpMode {
                 Shooter.setVelocity(0);
             }
 //----------------LEVER-------------------
-            if(gamepad2.a && !aWasPressed){
-                if(Lever.getPosition() == 0) {
-                    Lever.setPosition(0.5);
-                }
-                if(Lever.getPosition() == 0.5) {
-                    Lever.setPosition(0);
-                }
+            if(gamepad2.a){
+                Lever.setPosition(0.25);
+            } else {
+                Lever.setPosition(0);
             }
-            aWasPressed = gamepad2.a;
+
 //----------------DRIVE-------------------
             double drive;
             double strafe;
