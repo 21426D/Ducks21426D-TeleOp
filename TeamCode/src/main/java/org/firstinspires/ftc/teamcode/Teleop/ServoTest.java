@@ -19,7 +19,7 @@ public class ServoTest extends LinearOpMode{
                 Lever.setPosition(0);
             }
 
-            telemetry.addData("Peice of shit: ",Lever.getPosition());
+            telemetry.addData("Piece of shit: ",Lever.getPosition());
             telemetry.update();
         }
     }
