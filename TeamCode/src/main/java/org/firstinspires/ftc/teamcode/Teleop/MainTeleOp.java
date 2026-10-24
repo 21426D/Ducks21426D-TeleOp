@@ -32,11 +32,12 @@ public class MainTeleOp extends LinearOpMode {
         Intake = hardwareMap.get(DcMotor.class, "intake");
 
         Shooter = hardwareMap.get(DcMotorEx.class, "shooter");
-        Shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        Shooter.setDirection(DcMotorSimple.Direction.REVERSE);
-        Shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        Shooter.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+        Shooter.setDirection(DcMotorEx.Direction.REVERSE);
+        Shooter.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         Lever = hardwareMap.get(Servo.class, "Lever") ;
+        Lever.setDirection(Servo.Direction.REVERSE);
 
         fRight= hardwareMap.get(DcMotor.class,"fRight");
         fLeft= hardwareMap.get(DcMotor.class,"fLeft");
@@ -48,6 +49,7 @@ public class MainTeleOp extends LinearOpMode {
         bRight.setDirection(DcMotor.Direction.REVERSE);
         bLeft.setDirection(DcMotor.Direction.FORWARD);
 
+        Lever.setPosition(0);
         waitForStart();
         while (opModeIsActive()){
 //----------------INTAKE--------------------
@@ -76,8 +78,8 @@ public class MainTeleOp extends LinearOpMode {
                 Shooter.setVelocity(0);
             }
 //----------------LEVER-------------------
-            if(gamepad2.a){
-                Lever.setPosition(0.25);
+            if(gamepad2.b){
+                Lever.setPosition(0.5);
             } else {
                 Lever.setPosition(0);
             }
