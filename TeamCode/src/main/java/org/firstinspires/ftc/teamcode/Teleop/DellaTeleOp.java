@@ -85,7 +85,7 @@ public class DellaTeleOp extends LinearOpMode {
             bRight.setPower(drive + rotation - strafe);
             bLeft.setPower(drive - rotation + strafe);
 
-            telemetry.addData("Shooter Power: ", power);
+            telemetry.addData("Shooter Power: ", shooter.getVelocity());
             telemetry.update();
         }
     }
