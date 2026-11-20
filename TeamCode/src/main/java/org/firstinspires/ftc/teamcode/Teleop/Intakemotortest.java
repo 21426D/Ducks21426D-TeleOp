@@ -32,8 +32,6 @@ public class Intakemotortest extends LinearOpMode {
 
             }
 
-
-
     }
 
 
