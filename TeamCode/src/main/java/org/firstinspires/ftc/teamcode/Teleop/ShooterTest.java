@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp (name = "shooter")
+@TeleOp (name = "shooterTest")
 public class ShooterTest extends LinearOpMode {
     private DcMotorEx Shooter;
 
